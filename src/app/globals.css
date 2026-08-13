@@ -1,26 +1,130 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ─── Design Tokens ─────────────────────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Fonts */
+  --font-antic: var(--font-antic);
+  --font-montserrat: var(--font-montserrat);
+
+  /* Brand colors */
+  --color-parchment: #FAF8F5;
+  --color-crimson:   #8B0000;
+  --color-gold:      #D4AF37;
+  --color-charcoal:  #2D2D2D;
+
+  /* Aliases for utility classes */
+  --color-background: var(--color-parchment);
+  --color-foreground: var(--color-charcoal);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Base ──────────────────────────────────────────────────────── */
+:root {
+  --background: #FAF8F5;
+  --foreground: #2D2D2D;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #FAF8F5;
+  color: #2D2D2D;
+  font-family: var(--font-montserrat), sans-serif;
+  -webkit-font-smoothing: antialiased;
+
+  /* Subtle gold filigree-like radial background */
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 90%, rgba(139, 0, 0, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 50%, rgba(250, 248, 245, 1) 0%, rgba(240, 235, 228, 1) 100%);
 }
+
+/* ─── Typography ────────────────────────────────────────────────── */
+.font-antic {
+  font-family: var(--font-antic), Georgia, serif;
+}
+
+.font-montserrat {
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+}
+
+/* ─── Color utilities ───────────────────────────────────────────── */
+.text-crimson { color: #8B0000; }
+.text-gold    { color: #D4AF37; }
+.text-charcoal{ color: #2D2D2D; }
+.bg-crimson   { background-color: #8B0000; }
+.bg-gold      { background-color: #D4AF37; }
+
+/* ─── Invitation Card ───────────────────────────────────────────── */
+.invitation-card {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 2px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 4px 40px rgba(139, 0, 0, 0.08),
+    0 1px 0 rgba(212, 175, 55, 0.25) inset,
+    0 -1px 0 rgba(212, 175, 55, 0.15) inset;
+
+  /* Parchment corner decorations */
+  position: relative;
+}
+
+.invitation-card::before,
+.invitation-card::after {
+  content: "✦";
+  position: absolute;
+  color: rgba(212, 175, 55, 0.4);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+.invitation-card::before { top: 14px; left: 18px; }
+.invitation-card::after  { bottom: 14px; right: 18px; }
+
+/* ─── Celebration Card ──────────────────────────────────────────── */
+.celebration-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 2px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 8px 60px rgba(139, 0, 0, 0.15),
+    0 0 0 4px rgba(212, 175, 55, 0.08);
+}
+
+/* ─── Buttons ───────────────────────────────────────────────────── */
+.yes-btn {
+  background: linear-gradient(135deg, #8B0000 0%, #6B0000 100%);
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  letter-spacing: 0.12em;
+  transition: background 0.2s;
+}
+
+.yes-btn:hover {
+  background: linear-gradient(135deg, #a00000 0%, #7a0000 100%);
+}
+
+.no-btn {
+  background: transparent;
+  border: 1px solid rgba(45, 45, 45, 0.25);
+  color: rgba(45, 45, 45, 0.6);
+  letter-spacing: 0.1em;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.no-btn:hover {
+  border-color: rgba(139, 0, 0, 0.3);
+  color: rgba(139, 0, 0, 0.5);
+}
+
+/* ─── Scrollbar (minimal, themed) ──────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.3); border-radius: 3px; }
